@@ -9,5 +9,4 @@
 - Script confirmed working in a live session (`5h left` / `7d left` render).
 
 ## Next Step
-Add `test.sh` covering with/without rate limits.
-Files: `statusline-context.sh`, new `test.sh`.
+Optional: color thresholds (e.g. red under 10% left) in `statusline-context.sh`, with a test in `test.sh`.

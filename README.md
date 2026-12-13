@@ -34,6 +34,12 @@ Add to `~/.claude/settings.json`:
 ## Test
 
 ```bash
+./test.sh
+```
+
+Or by hand:
+
+```bash
 echo '{"transcript_path":"/nonexistent","rate_limits":{"five_hour":{"used_percentage":23.5},"seven_day":{"used_percentage":7}}}' | bash statusline-context.sh
 # Context: 0K | 5h left: 76% | 7d left: 93%
 ```

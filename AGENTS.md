@@ -17,6 +17,7 @@ Claude Code status line script: context size + remaining plan usage. Stack: bash
 - Keep the SPDX GPL-3.0-or-later header.
 
 ## Verification
+Run `./test.sh` (all checks must print `ok`). Manual example:
 ```
 echo '{"transcript_path":"/nonexistent","rate_limits":{"five_hour":{"used_percentage":23.5},"seven_day":{"used_percentage":7}}}' | bash statusline-context.sh
 ```
