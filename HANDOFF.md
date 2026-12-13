@@ -9,4 +9,4 @@
 - Script confirmed working in a live session (`5h left` / `7d left` render).
 
 ## Next Step
-No tasks queued. Per-window reset times added; confirm they render in the live session. Color thresholds (yellow <30%, red <10% left) added and tested.
+No tasks queued. Per-window reset times added; confirmed working in the live session. Color thresholds (yellow <30%, red <10% left) added and tested.
