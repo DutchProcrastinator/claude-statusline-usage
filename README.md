@@ -8,6 +8,7 @@ Context: 87K | 5h left: 76% | 7d left: 93%
 
 - **Context** – input tokens of the last response (uncached + cache writes + cache reads), in K.
 - **5h left / 7d left** – remaining share of the 5-hour and weekly rate-limit windows, read from `rate_limits` in the status line input.
+- Usage turns yellow under 30% left and red under 10% left.
 - Shows `Usage: --` until the API has reported rate limits (or if your plan doesn't report them).
 
 ## Requirements

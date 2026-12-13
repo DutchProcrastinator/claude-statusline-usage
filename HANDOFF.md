@@ -9,4 +9,4 @@
 - Script confirmed working in a live session (`5h left` / `7d left` render).
 
 ## Next Step
-Optional: color thresholds (e.g. red under 10% left) in `statusline-context.sh`, with a test in `test.sh`.
+No tasks queued. Color thresholds (yellow <30%, red <10% left) added and tested.

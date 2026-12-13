@@ -15,9 +15,13 @@ fi
 # Plan usage (subscription rate-limit windows), shown once the API has reported them
 five=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty' 2>/dev/null)
 week=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty' 2>/dev/null)
+# color by remaining share: red < 10%, yellow < 30%
+fmt() { # label used_percentage
+  awk -v l="$1" -v u="$2" 'BEGIN{r=100-u; c=(r<10)?"\033[31m":(r<30)?"\033[33m":""; e=(c=="")?"":"\033[0m"; printf "%s%s left: %.0f%%%s", c, l, r, e}'
+}
 usage=""
-[ -n "$five" ] && usage=" | 5h left: $(awk -v u="$five" 'BEGIN{printf "%.0f", 100-u}')%"
-[ -n "$week" ] && usage="$usage | 7d left: $(awk -v u="$week" 'BEGIN{printf "%.0f", 100-u}')%"
+[ -n "$five" ] && usage=" | $(fmt 5h "$five")"
+[ -n "$week" ] && usage="$usage | $(fmt 7d "$week")"
 [ -z "$usage" ] && usage=" | Usage: --"
 
 echo "$ctx$usage"
