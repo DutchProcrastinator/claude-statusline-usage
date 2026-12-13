@@ -15,6 +15,8 @@ Claude Code status line script: context size + remaining plan usage. Stack: bash
 - Never fail or print errors to the status line: tolerate missing fields (`// empty`, `2>/dev/null`).
 - Output must be a single line.
 - Keep the SPDX GPL-3.0-or-later header.
+- `resets_at` may be epoch seconds or ISO 8601; handle both.
+- Live copy is `~/.claude/statusline-context.sh`; copy this file there after changes.
 
 ## Verification
 Run `./test.sh` (all checks must print `ok`). Manual example:
