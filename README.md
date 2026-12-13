@@ -3,11 +3,12 @@
 A Claude Code status line script (bash + jq) that always shows the current context size and how much of your plan usage is left:
 
 ```
-Context: 87K | 5h left: 76% | 7d left: 93%
+Context: 87K | 5h left: 76% | 7d left: 93% | next reset: 14:30
 ```
 
 - **Context** – input tokens of the last response (uncached + cache writes + cache reads), in K.
 - **5h left / 7d left** – remaining share of the 5-hour and weekly rate-limit windows, read from `rate_limits` in the status line input.
+- **next reset** – local time of the soonest window reset (with weekday if more than 24h away), from `resets_at`.
 - Usage turns yellow under 30% left and red under 10% left.
 - Shows `Usage: --` until the API has reported rate limits (or if your plan doesn't report them).
 
