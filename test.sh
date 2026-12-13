@@ -15,13 +15,12 @@ check "no rate limits" '{"transcript_path":"/x"}' "Context: 0K | Usage: --"
 check "exhausted (red)" '{"transcript_path":"/x","rate_limits":{"five_hour":{"used_percentage":100},"seven_day":{"used_percentage":100}}}' $'Context: 0K | \033[31m5h left: 0%\033[0m | \033[31m7d left: 0%\033[0m'
 check "low (yellow)" '{"transcript_path":"/x","rate_limits":{"five_hour":{"used_percentage":80}}}' $'Context: 0K | \033[33m5h left: 20%\033[0m'
 
-# next reset (TZ pinned so the expected time is stable)
+# reset times (TZ pinned so the expected time is stable)
 export TZ=UTC
 now=$(date +%s)
 soon=$((now + 3600)); later=$((now + 3*86400))
-check "next reset (epoch)" "{\"transcript_path\":\"/x\",\"rate_limits\":{\"five_hour\":{\"used_percentage\":10,\"resets_at\":$soon},\"seven_day\":{\"used_percentage\":10,\"resets_at\":$later}}}" "Context: 0K | 5h left: 90% | 7d left: 90% | next reset: $(date -d @$soon +%H:%M)"
-check "next reset (ISO)" "{\"transcript_path\":\"/x\",\"rate_limits\":{\"five_hour\":{\"used_percentage\":10,\"resets_at\":\"$(date -u -d @$soon +%Y-%m-%dT%H:%M:%SZ)\"}}}" "Context: 0K | 5h left: 90% | next reset: $(date -d @$soon +%H:%M)"
-check "next reset (>24h shows day)" "{\"transcript_path\":\"/x\",\"rate_limits\":{\"seven_day\":{\"used_percentage\":10,\"resets_at\":$later}}}" "Context: 0K | 7d left: 90% | next reset: $(date -d @$later '+%a %H:%M')"
+check "resets (epoch, both)" "{\"transcript_path\":\"/x\",\"rate_limits\":{\"five_hour\":{\"used_percentage\":10,\"resets_at\":$soon},\"seven_day\":{\"used_percentage\":10,\"resets_at\":$later}}}" "Context: 0K | 5h left: 90% (resets $(date -d @$soon +%H:%M)) | 7d left: 90% (resets $(date -d @$later '+%a %H:%M'))"
+check "resets (ISO)" "{\"transcript_path\":\"/x\",\"rate_limits\":{\"five_hour\":{\"used_percentage\":10,\"resets_at\":\"$(date -u -d @$soon +%Y-%m-%dT%H:%M:%SZ)\"}}}" "Context: 0K | 5h left: 90% (resets $(date -d @$soon +%H:%M))"
 
 # context from a transcript
 t=$(mktemp); trap 'rm -f "$t"' EXIT
